@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSRP Mastery — Rewire Your Brain for Systems Thinking</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0B1426;--navy-light:#0F1D35;--navy-mid:#152244;
+  --blue:#2E86AB;--teal:#00D9C0;--orange:#E8833A;--purple:#8B5CF6;
+  --white:#F0F4F8;--white-dim:#A0AEC0;--white-muted:#64748B;
+  --glow-blue:0 0 40px rgba(46,134,171,0.3);
+  --glow-teal:0 0 40px rgba(0,217,192,0.3);
+  --glow-orange:0 0 40px rgba(232,131,58,0.3);
+  --glow-purple:0 0 40px rgba(139,92,246,0.3);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--teal);color:var(--navy)}
+
+/* UTILITY */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:120px 0;position:relative}
+.section-label{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--teal);margin-bottom:16px;display:block;
+}
+.section-title{
+  font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,56px);
+  font-weight:800;line-height:1.1;margin-bottom:24px;
+}
+.section-subtitle{
+  font-size:18px;color:var(--white-dim);max-width:600px;line-height:1.7;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes slideRight{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(0,217,192,0.2)}50%{box-shadow:0 0 40px rgba(0,217,192,0.4)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes countUp{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+@keyframes borderGlow{
+  0%{border-color:var(--blue)}25%{border-color:var(--teal)}
+  50%{border-color:var(--orange)}75%{border-color:var(--purple)}100%{border-color:var(--blue)}
+}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.15s}
+.reveal-delay-2{transition-delay:.3s}
+.reveal-delay-3{transition-delay:.45s}
+.reveal-delay-4{transition-delay:.6s}
+.reveal-delay-5{transition-delay:.75s}
+
+/* ============================================
+   HERO
+   ============================================ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+#neural-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+.hero-overlay{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(ellipse at 50% 50%,transparent 0%,var(--navy) 70%);
+  z-index:1;
+}
+.hero-content{
+  position:relative;z-index:2;text-align:center;max-width:900px;padding:0 24px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,217,192,0.08);border:1px solid rgba(0,217,192,0.2);
+  border-radius:100px;padding:8px 20px;margin-bottom:32px;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--teal);
+  letter-spacing:2px;text-transform:uppercase;
+  animation:fadeIn 1s ease .3s both;
+}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+.hero-h1{
+  font-family:'Syne',sans-serif;font-size:clamp(40px,7vw,80px);
+  font-weight:800;line-height:1.05;margin-bottom:24px;
+  animation:fadeUp .8s ease .5s both;
+}
+.hero-h1 .gradient{
+  background:linear-gradient(135deg,var(--blue),var(--teal),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(16px,2vw,20px);color:var(--white-dim);line-height:1.7;
+  max-width:650px;margin:0 auto 40px;animation:fadeUp .8s ease .7s both;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  color:var(--navy);font-family:'Syne',sans-serif;font-weight:700;
+  font-size:16px;padding:16px 40px;border-radius:100px;border:none;cursor:pointer;
+  text-decoration:none;transition:all .3s;animation:fadeUp .8s ease .9s both;
+}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(0,217,192,0.3)}
+.hero-cta svg{width:20px;height:20px;transition:transform .3s}
+.hero-cta:hover svg{transform:translateX(4px)}
+
+.hero-stats{
+  display:flex;justify-content:center;gap:48px;margin-top:64px;
+  animation:fadeUp .8s ease 1.1s both;
+}
+.hero-stat{text-align:center}
+.hero-stat-num{
+  font-family:'Syne',sans-serif;font-size:42px;font-weight:800;
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-stat-label{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--white-muted);
+  letter-spacing:2px;text-transform:uppercase;margin-top:4px;
+}
+
+/* ============================================
+   DSRP FRAMEWORK CARDS
+   ============================================ */
+#framework{background:var(--navy-light)}
+.dsrp-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;
+}
+.dsrp-card{
+  perspective:1000px;height:420px;cursor:pointer;
+}
+.dsrp-card-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform .7s cubic-bezier(.16,1,.3,1);
+  transform-style:preserve-3d;
+}
+.dsrp-card:hover .dsrp-card-inner{transform:rotateY(180deg)}
+.dsrp-card-front,.dsrp-card-back{
+  position:absolute;width:100%;height:100%;backface-visibility:hidden;
+  border-radius:20px;padding:32px;display:flex;flex-direction:column;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.dsrp-card-back{transform:rotateY(180deg);overflow-y:auto}
+.dsrp-card-letter{
+  font-family:'Syne',sans-serif;font-size:72px;font-weight:800;
+  line-height:1;margin-bottom:8px;
+}
+.dsrp-card-name{
+  font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin-bottom:12px;
+}
+.dsrp-card-sub{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:auto;color:var(--white-dim);
+}
+.dsrp-card-icon{
+  width:64px;height:64px;border-radius:16px;display:flex;
+  align-items:center;justify-content:center;margin-top:auto;
+}
+.dsrp-card-icon svg{width:32px;height:32px}
+.dsrp-card-back{padding:28px}
+.dsrp-card-back h4{font-family:'Syne',sans-serif;font-size:18px;margin-bottom:12px}
+.dsrp-card-back p{font-size:14px;line-height:1.7;color:var(--white-dim);margin-bottom:12px}
+.dsrp-card-back .brain-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.06);border-radius:8px;padding:6px 12px;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--teal);
+  margin-top:auto;
+}
+
+/* Card color themes */
+.card-d .dsrp-card-front{background:linear-gradient(160deg,rgba(46,134,171,0.15),var(--navy-mid))}
+.card-d .dsrp-card-back{background:var(--navy-mid)}
+.card-d .dsrp-card-letter{color:var(--blue)}
+.card-d .dsrp-card-icon{background:rgba(46,134,171,0.15)}
+.card-d .dsrp-card-icon svg{color:var(--blue)}
+
+.card-s .dsrp-card-front{background:linear-gradient(160deg,rgba(0,217,192,0.12),var(--navy-mid))}
+.card-s .dsrp-card-back{background:var(--navy-mid)}
+.card-s .dsrp-card-letter{color:var(--teal)}
+.card-s .dsrp-card-icon{background:rgba(0,217,192,0.12)}
+.card-s .dsrp-card-icon svg{color:var(--teal)}
+
+.card-r .dsrp-card-front{background:linear-gradient(160deg,rgba(232,131,58,0.12),var(--navy-mid))}
+.card-r .dsrp-card-back{background:var(--navy-mid)}
+.card-r .dsrp-card-letter{color:var(--orange)}
+.card-r .dsrp-card-icon{background:rgba(232,131,58,0.12)}
+.card-r .dsrp-card-icon svg{color:var(--orange)}
+
+.card-p .dsrp-card-front{background:linear-gradient(160deg,rgba(139,92,246,0.12),var(--navy-mid))}
+.card-p .dsrp-card-back{background:var(--navy-mid)}
+.card-p .dsrp-card-letter{color:var(--purple)}
+.card-p .dsrp-card-icon{background:rgba(139,92,246,0.12)}
+.card-p .dsrp-card-icon svg{color:var(--purple)}
+
+/* ============================================
+   BRAIN SECTION
+   ============================================ */
+#brain{overflow:hidden}
+.brain-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:56px}
+.brain-visual{position:relative;width:100%;aspect-ratio:1;max-width:500px;margin:0 auto}
+.brain-svg{width:100%;height:100%}
+.brain-region{
+  opacity:0.2;transition:all .6s ease;cursor:pointer;
+}
+.brain-region.active{opacity:1}
+.brain-region.active path{filter:drop-shadow(0 0 12px currentColor)}
+.brain-info{display:flex;flex-direction:column;gap:20px}
+.brain-btn{
+  display:flex;align-items:center;gap:16px;
+  background:var(--navy-mid);border:1px solid rgba(255,255,255,0.06);
+  border-radius:16px;padding:20px 24px;cursor:pointer;
+  transition:all .4s;width:100%;text-align:left;color:var(--white);
+  font-family:'DM Sans',sans-serif;
+}
+.brain-btn:hover,.brain-btn.active{border-color:var(--teal);background:rgba(0,217,192,0.05)}
+.brain-btn-letter{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:28px;
+  width:48px;text-align:center;flex-shrink:0;
+}
+.brain-btn-text h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.brain-btn-text span{font-size:13px;color:var(--white-muted);font-family:'IBM Plex Mono',monospace}
+.brain-callout{
+  background:rgba(0,217,192,0.06);border:1px solid rgba(0,217,192,0.15);
+  border-radius:16px;padding:24px;margin-top:24px;text-align:center;
+}
+.brain-callout p{font-size:15px;color:var(--teal);line-height:1.6}
+.brain-callout cite{font-size:12px;color:var(--white-muted);font-style:italic;display:block;margin-top:8px}
+
+/* ============================================
+   MASTERY PATH
+   ============================================ */
+#mastery{background:var(--navy-light)}
+.mastery-timeline{position:relative;max-width:700px;margin:56px auto 0}
+.mastery-line{
+  position:absolute;left:32px;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--blue),var(--teal),var(--orange),var(--purple),var(--teal));
+}
+.mastery-line-fill{
+  position:absolute;left:0;top:0;width:100%;height:0;
+  background:inherit;transition:height 1s ease;
+}
+.mastery-step{
+  position:relative;padding-left:80px;padding-bottom:48px;
+}
+.mastery-dot{
+  position:absolute;left:21px;top:4px;width:24px;height:24px;
+  border-radius:50%;border:2px solid var(--white-muted);
+  background:var(--navy-light);display:flex;align-items:center;justify-content:center;
+  transition:all .5s;z-index:1;
+}
+.mastery-step.reached .mastery-dot{
+  border-color:var(--teal);background:var(--teal);
+  box-shadow:0 0 20px rgba(0,217,192,0.4);
+}
+.mastery-dot-inner{width:8px;height:8px;border-radius:50%;background:var(--navy);opacity:0;transition:opacity .3s}
+.mastery-step.reached .mastery-dot-inner{opacity:1}
+.mastery-level{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--white-muted);margin-bottom:6px;
+}
+.mastery-name{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;margin-bottom:8px}
+.mastery-desc{font-size:15px;color:var(--white-dim);line-height:1.6;margin-bottom:12px}
+.mastery-tags{display:flex;flex-wrap:wrap;gap:8px}
+.mastery-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:6px;padding:4px 10px;color:var(--white-muted);
+}
+
+/* ============================================
+   AI FEATURES
+   ============================================ */
+#ai-features{}
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.ai-card{
+  background:var(--navy-light);border:1px solid rgba(255,255,255,0.04);
+  border-radius:20px;padding:32px;transition:all .4s;position:relative;overflow:hidden;
+}
+.ai-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.ai-card:hover{border-color:rgba(0,217,192,0.15);transform:translateY(-4px)}
+.ai-card:hover::before{opacity:1}
+.ai-icon{
+  width:56px;height:56px;border-radius:14px;
+  background:rgba(0,217,192,0.08);display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+}
+.ai-icon svg{width:28px;height:28px;color:var(--teal)}
+.ai-card h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:10px}
+.ai-card p{font-size:14px;color:var(--white-dim);line-height:1.7}
+.ai-card .demo-tag{
+  display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;
+  color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-top:16px;
+  padding:4px 10px;border:1px solid rgba(232,131,58,0.2);border-radius:4px;
+}
+
+/* ============================================
+   PRACTICE EXERCISE
+   ============================================ */
+#practice{background:var(--navy-light)}
+.practice-box{
+  background:var(--navy);border:1px solid rgba(255,255,255,0.06);
+  border-radius:24px;padding:48px;margin-top:48px;position:relative;overflow:hidden;
+}
+.practice-box::before{
+  content:'';position:absolute;top:-1px;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--teal),var(--orange),var(--purple));
+  animation:borderGlow 6s linear infinite;
+}
+.practice-scenario{
+  background:rgba(255,255,255,0.03);border-radius:16px;padding:24px;margin-bottom:32px;
+}
+.practice-scenario .label{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--orange);margin-bottom:8px;display:block;
+}
+.practice-scenario p{font-size:18px;font-weight:500;line-height:1.6}
+.practice-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.practice-btn{
+  padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,0.08);
+  background:transparent;color:var(--white);cursor:pointer;transition:all .3s;
+  text-align:center;font-family:'DM Sans',sans-serif;
+}
+.practice-btn:hover{border-color:var(--teal);background:rgba(0,217,192,0.05)}
+.practice-btn.active{border-color:var(--teal);background:rgba(0,217,192,0.1)}
+.practice-btn.completed{border-color:var(--teal);background:rgba(0,217,192,0.08)}
+.practice-btn .btn-letter{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:32px;display:block;margin-bottom:4px;
+}
+.practice-btn .btn-name{font-size:13px;color:var(--white-dim)}
+.practice-response{
+  min-height:200px;border-radius:16px;background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.04);padding:28px;
+  transition:all .4s;
+}
+.practice-response h4{font-family:'Syne',sans-serif;font-size:18px;margin-bottom:16px}
+.practice-response .question{
+  font-size:15px;color:var(--white-dim);line-height:1.8;margin-bottom:12px;
+  padding-left:16px;border-left:2px solid var(--teal);
+}
+.practice-score{
+  display:flex;align-items:center;gap:16px;margin-top:24px;
+  padding:16px 20px;background:rgba(0,217,192,0.06);border-radius:12px;
+}
+.practice-score-num{
+  font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--teal);
+}
+.practice-score-label{font-size:13px;color:var(--white-dim)}
+.score-bar{display:flex;gap:6px;margin-top:6px}
+.score-pip{width:24px;height:4px;border-radius:2px;background:rgba(255,255,255,0.1);transition:all .3s}
+.score-pip.filled{background:var(--teal)}
+
+/* ============================================
+   COMPETITIVE EDGE
+   ============================================ */
+#competitive{}
+.comp-table{
+  width:100%;border-collapse:separate;border-spacing:0;margin-top:48px;
+  border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);
+}
+.comp-table th,.comp-table td{padding:16px 20px;text-align:center;font-size:14px}
+.comp-table thead th{
+  background:var(--navy-mid);font-family:'Syne',sans-serif;font-weight:600;
+  font-size:13px;color:var(--white);border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.comp-table thead th:first-child{text-align:left;min-width:180px}
+.comp-table tbody td{
+  border-bottom:1px solid rgba(255,255,255,0.03);color:var(--white-dim);
+}
+.comp-table tbody td:first-child{
+  text-align:left;font-weight:600;color:var(--white);
+}
+.comp-table tbody tr:last-child td{border-bottom:none}
+.comp-table tbody tr:hover{background:rgba(255,255,255,0.02)}
+.comp-table .check{color:var(--teal);font-size:18px}
+.comp-table .cross{color:var(--white-muted);font-size:14px;opacity:.4}
+.comp-table .ayam-row td{background:rgba(0,217,192,0.04)}
+.comp-table .ayam-row td:first-child{color:var(--teal);font-family:'Syne',sans-serif}
+
+/* ============================================
+   SCIENCE TICKER
+   ============================================ */
+#science{background:var(--navy-light);overflow:hidden}
+.ticker-wrap{
+  overflow:hidden;margin:48px -24px;padding:24px 0;
+  border-top:1px solid rgba(255,255,255,0.04);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.ticker{
+  display:flex;gap:48px;animation:ticker 30s linear infinite;width:max-content;
+}
+.ticker-item{
+  white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:14px;
+  color:var(--white-muted);display:flex;align-items:center;gap:12px;
+}
+.ticker-item .ti-dot{width:4px;height:4px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.research-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.research-card{
+  background:var(--navy);border:1px solid rgba(255,255,255,0.04);
+  border-radius:16px;padding:24px;transition:all .3s;
+}
+.research-card:hover{border-color:rgba(0,217,192,0.1)}
+.research-card .rc-stat{
+  font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--teal);margin-bottom:8px;
+}
+.research-card .rc-desc{font-size:14px;color:var(--white-dim);line-height:1.6;margin-bottom:12px}
+.research-card .rc-cite{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--white-muted);
+}
+
+/* ============================================
+   FOOTER CTA
+   ============================================ */
+#footer-cta{
+  padding:120px 0 80px;text-align:center;
+  background:linear-gradient(180deg,var(--navy),var(--navy-light));
+  position:relative;
+}
+#footer-cta::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,217,192,0.06),transparent);
+  pointer-events:none;
+}
+.footer-title{
+  font-family:'Syne',sans-serif;font-size:clamp(32px,5vw,52px);
+  font-weight:800;margin-bottom:16px;
+}
+.footer-sub{font-size:18px;color:var(--white-dim);margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto}
+.email-form{
+  display:flex;max-width:480px;margin:0 auto 32px;
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;overflow:hidden;
+  transition:border-color .3s;
+}
+.email-form:focus-within{border-color:var(--teal)}
+.email-form input{
+  flex:1;padding:16px 24px;background:transparent;border:none;outline:none;
+  color:var(--white);font-family:'DM Sans',sans-serif;font-size:15px;
+}
+.email-form input::placeholder{color:var(--white-muted)}
+.email-form button{
+  padding:16px 28px;background:var(--teal);color:var(--navy);
+  border:none;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;
+  font-size:14px;transition:all .3s;
+}
+.email-form button:hover{background:var(--blue)}
+.footer-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--white-muted);
+  letter-spacing:1px;
+}
+.footer-badge .badge-dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.footer-links{
+  display:flex;justify-content:center;gap:32px;margin-top:48px;padding-top:32px;
+  border-top:1px solid rgba(255,255,255,0.04);
+}
+.footer-links a{
+  font-size:13px;color:var(--white-muted);text-decoration:none;transition:color .3s;
+}
+.footer-links a:hover{color:var(--teal)}
+.footer-bottom{
+  margin-top:24px;font-size:12px;color:var(--white-muted);opacity:.5;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media(max-width:1024px){
+  .dsrp-grid{grid-template-columns:repeat(2,1fr)}
+  .ai-grid{grid-template-columns:repeat(2,1fr)}
+  .brain-layout{grid-template-columns:1fr}
+  .brain-visual{max-width:350px}
+  .research-cards{grid-template-columns:repeat(2,1fr)}
+  .practice-buttons{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .section{padding:80px 0}
+  .dsrp-grid{grid-template-columns:1fr}
+  .dsrp-card{height:360px}
+  .ai-grid{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column;gap:24px}
+  .practice-buttons{grid-template-columns:1fr}
+  .research-cards{grid-template-columns:1fr}
+  .comp-table{font-size:12px}
+  .comp-table th,.comp-table td{padding:10px 8px}
+  .email-form{flex-direction:column;border-radius:16px}
+  .email-form button{border-radius:0 0 16px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <canvas id="neural-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Neuroscience-Backed Platform</div>
+    <h1 class="hero-h1">Rewire Your Brain for<br><span class="gradient">Systems Thinking</span></h1>
+    <p class="hero-sub">The world's first AI-powered DSRP mastery platform. Backed by 86+ neuroscience studies. Designed to literally change how your brain processes complexity.</p>
+    <a href="#framework" class="hero-cta">
+      Begin Your Journey
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="86">0</div>
+        <div class="hero-stat-label">Scientific Citations</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="4">0</div>
+        <div class="hero-stat-label">Neural Patterns</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-count="5">0</div>
+        <div class="hero-stat-label">Mastery Levels</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FRAMEWORK ==================== -->
+<section id="framework" class="section">
+  <div class="container">
+    <span class="section-label reveal">The Framework</span>
+    <h2 class="section-title reveal">Four patterns that<br>structure <em>all</em> thought</h2>
+    <p class="section-subtitle reveal">DSRP represents the four universal cognitive operations underlying every mental model, theory, and decision you make.</p>
+    <div class="dsrp-grid">
+      <!-- D -->
+      <div class="dsrp-card card-d reveal reveal-delay-1">
+        <div class="dsrp-card-inner">
+          <div class="dsrp-card-front">
+            <div class="dsrp-card-letter">D</div>
+            <div class="dsrp-card-name">Distinctions</div>
+            <div class="dsrp-card-sub">Identity / Other</div>
+            <div class="dsrp-card-icon">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="10"/><line x1="16" y1="6" x2="16" y2="26" stroke-dasharray="2 3"/></svg>
+            </div>
+          </div>
+          <div class="dsrp-card-back">
+            <h4>Making Distinctions</h4>
+            <p>Every concept requires a boundary. What something <strong>is</strong> (identity) simultaneously defines what it <strong>is not</strong> (other). Defining "employee" creates "non-employee."</p>
+            <p>Making implicit distinctions explicit reveals hidden assumptions and biases in your thinking.</p>
+            <div class="brain-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 3-2 5.5-4 7.5S12 22 12 22s-1-3.5-3-5.5S5 12 5 9a7 7 0 017-7z"/></svg>
+              Prefrontal Cortex
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- S -->
+      <div class="dsrp-card card-s reveal reveal-delay-2">
+        <div class="dsrp-card-inner">
+          <div class="dsrp-card-front">
+            <div class="dsrp-card-letter">S</div>
+            <div class="dsrp-card-name">Systems</div>
+            <div class="dsrp-card-sub">Part / Whole</div>
+            <div class="dsrp-card-icon">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="24" height="24" rx="3"/><rect x="9" y="9" width="14" height="14" rx="2"/><rect x="13" y="13" width="6" height="6" rx="1"/></svg>
+            </div>
+          </div>
+          <div class="dsrp-card-back">
+            <h4>Organizing Systems</h4>
+            <p>Any identity can be seen as a <strong>whole</strong> made of parts, or as a <strong>part</strong> of a larger whole. This is fractal: parts have parts, wholes belong to bigger wholes.</p>
+            <p>The act of grouping is a cognitive choice, not a discovery. The same elements can form different systems.</p>
+            <div class="brain-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 3-2 5.5-4 7.5S12 22 12 22s-1-3.5-3-5.5S5 12 5 9a7 7 0 017-7z"/></svg>
+              Lateral PFC (hierarchical)
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- R -->
+      <div class="dsrp-card card-r reveal reveal-delay-3">
+        <div class="dsrp-card-inner">
+          <div class="dsrp-card-front">
+            <div class="dsrp-card-letter">R</div>
+            <div class="dsrp-card-name">Relationships</div>
+            <div class="dsrp-card-sub">Action / Reaction</div>
+            <div class="dsrp-card-icon">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="16" r="4"/><circle cx="24" cy="16" r="4"/><path d="M12 14l8-0" stroke-dasharray="3 2"/><path d="M20 18l-8 0" stroke-dasharray="3 2"/></svg>
+            </div>
+          </div>
+          <div class="dsrp-card-back">
+            <h4>Drawing Relationships</h4>
+            <p>Every relationship has both an <strong>action</strong> and a <strong>reaction</strong>. When A affects B, B always affects A back. This creates feedback loops.</p>
+            <p>Linear thinking sees only action. Systems thinking reveals the reaction and its cascading consequences.</p>
+            <div class="brain-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 3-2 5.5-4 7.5S12 22 12 22s-1-3.5-3-5.5S5 12 5 9a7 7 0 017-7z"/></svg>
+              Rostrolateral PFC (BA 10)
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- P -->
+      <div class="dsrp-card card-p reveal reveal-delay-4">
+        <div class="dsrp-card-inner">
+          <div class="dsrp-card-front">
+            <div class="dsrp-card-letter">P</div>
+            <div class="dsrp-card-name">Perspectives</div>
+            <div class="dsrp-card-sub">Point / View</div>
+            <div class="dsrp-card-icon">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16s5-10 14-10 14 10 14 10-5 10-14 10S2 16 2 16z"/><circle cx="16" cy="16" r="4"/></svg>
+            </div>
+          </div>
+          <div class="dsrp-card-back">
+            <h4>Taking Perspectives</h4>
+            <p>All knowledge is constructed from a <strong>point</strong> (the observer) producing a <strong>view</strong> (the observation). Change the point, change the view.</p>
+            <p>No observation is perspective-free. Making perspectives explicit is the antidote to cognitive blind spots.</p>
+            <div class="brain-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 3-2 5.5-4 7.5S12 22 12 22s-1-3.5-3-5.5S5 12 5 9a7 7 0 017-7z"/></svg>
+              Temporoparietal Junction
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BRAIN ==================== -->
+<section id="brain" class="section">
+  <div class="container">
+    <span class="section-label reveal">Neuroscience</span>
+    <h2 class="section-title reveal">Your brain on DSRP</h2>
+    <p class="section-subtitle reveal">Each pattern activates specific, well-characterized neural networks. Training these patterns physically changes your brain structure.</p>
+    <div class="brain-layout">
+      <div class="brain-visual reveal">
+        <svg class="brain-svg" viewBox="0 0 400 400">
+          <!-- Simplified brain outline -->
+          <path d="M200 50 C280 50 340 100 350 160 C360 220 340 280 300 320 C260 360 220 370 200 370 C180 370 140 360 100 320 C60 280 40 220 50 160 C60 100 120 50 200 50Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+          <!-- Brain regions -->
+          <g class="brain-region" id="br-d" style="color:var(--blue)">
+            <path d="M160 80 C180 70 220 70 240 80 C260 95 270 120 260 140 C250 155 225 160 200 160 C175 160 150 155 140 140 C130 120 140 95 160 80Z" fill="rgba(46,134,171,0.3)" stroke="var(--blue)" stroke-width="1.5"/>
+            <text x="200" y="125" text-anchor="middle" fill="var(--blue)" font-family="IBM Plex Mono" font-size="10" font-weight="500">dlPFC</text>
+          </g>
+          <g class="brain-region" id="br-s" style="color:var(--teal)">
+            <path d="M120 110 C130 95 155 85 165 100 C175 115 170 145 155 155 C140 165 115 155 110 140 C105 125 110 115 120 110Z" fill="rgba(0,217,192,0.25)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="140" y="135" text-anchor="middle" fill="var(--teal)" font-family="IBM Plex Mono" font-size="10" font-weight="500">lPFC</text>
+          </g>
+          <g class="brain-region" id="br-r" style="color:var(--orange)">
+            <path d="M220 90 C230 80 255 85 265 100 C275 115 275 140 265 155 C255 165 235 165 225 155 C215 140 210 110 220 90Z" fill="rgba(232,131,58,0.25)" stroke="var(--orange)" stroke-width="1.5"/>
+            <text x="245" y="130" text-anchor="middle" fill="var(--orange)" font-family="IBM Plex Mono" font-size="10" font-weight="500">RLPFC</text>
+          </g>
+          <g class="brain-region" id="br-p" style="color:var(--purple)">
+            <path d="M270 190 C295 180 320 195 325 220 C330 245 315 270 290 275 C265 280 245 265 240 245 C235 225 250 200 270 190Z" fill="rgba(139,92,246,0.25)" stroke="var(--purple)" stroke-width="1.5"/>
+            <text x="283" y="235" text-anchor="middle" fill="var(--purple)" font-family="IBM Plex Mono" font-size="10" font-weight="500">TPJ</text>
+          </g>
+          <!-- Central region -->
+          <path d="M180 170 C190 165 210 165 220 170 C230 180 230 200 220 210 C210 220 190 220 180 210 C170 200 170 180 180 170Z" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <!-- Connection lines -->
+          <line x1="200" y1="160" x2="200" y2="170" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" stroke-dasharray="3 3"/>
+          <line x1="155" y1="155" x2="180" y2="170" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" stroke-dasharray="3 3"/>
+          <line x1="240" y1="155" x2="220" y2="170" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" stroke-dasharray="3 3"/>
+          <line x1="270" y1="210" x2="220" y2="200" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <div class="brain-info reveal">
+        <button class="brain-btn active" data-region="br-d">
+          <span class="brain-btn-letter" style="color:var(--blue)">D</span>
+          <div class="brain-btn-text">
+            <h4>Dorsolateral Prefrontal Cortex</h4>
+            <span>Categorization & boundary-making</span>
+          </div>
+        </button>
+        <button class="brain-btn" data-region="br-s">
+          <span class="brain-btn-letter" style="color:var(--teal)">S</span>
+          <div class="brain-btn-text">
+            <h4>Lateral Prefrontal Cortex</h4>
+            <span>Hierarchical part-whole processing</span>
+          </div>
+        </button>
+        <button class="brain-btn" data-region="br-r">
+          <span class="brain-btn-letter" style="color:var(--orange)">R</span>
+          <div class="brain-btn-text">
+            <h4>Rostrolateral PFC (BA 10)</h4>
+            <span>Relational integration & reasoning</span>
+          </div>
+        </button>
+        <button class="brain-btn" data-region="br-p">
+          <span class="brain-btn-letter" style="color:var(--purple)">P</span>
+          <div class="brain-btn-text">
+            <h4>Temporoparietal Junction</h4>
+            <span>Perspective-taking & Theory of Mind</span>
+          </div>
+        </button>
+        <div class="brain-callout">
+          <p>Perspective-taking training changes cortical thickness in just 9 months</p>
+          <cite>Valk, S.L., et al. (2017). Science Advances, 3(10), e1700489</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MASTERY PATH ==================== -->
+<section id="mastery" class="section">
+  <div class="container">
+    <span class="section-label reveal">The Journey</span>
+    <h2 class="section-title reveal">Your path to<br>systems mastery</h2>
+    <p class="section-subtitle reveal">Five levels of progressively deeper cognitive capability. Each level builds on the last, physically reshaping your neural architecture.</p>
+    <div class="mastery-timeline">
+      <div class="mastery-line"><div class="mastery-line-fill"></div></div>
+      <div class="mastery-step reveal" data-level="1">
+        <div class="mastery-dot"><div class="mastery-dot-inner"></div></div>
+        <div class="mastery-level">Level 01</div>
+        <div class="mastery-name" style="color:var(--white-muted)">Novice</div>
+        <div class="mastery-desc">You use DSRP patterns unconsciously and inconsistently. You cannot yet articulate your own thinking processes. This is where everyone begins.</div>
+        <div class="mastery-tags">
+          <span class="mastery-tag">Unconscious patterns</span>
+          <span class="mastery-tag">~0 hours practice</span>
+        </div>
+      </div>
+      <div class="mastery-step reveal" data-level="2">
+        <div class="mastery-dot"><div class="mastery-dot-inner"></div></div>
+        <div class="mastery-level">Level 02</div>
+        <div class="mastery-name" style="color:var(--blue)">Beginner</div>
+        <div class="mastery-desc">You recognize DSRP patterns with prompting and support. You begin to notice distinctions, systems, relationships, and perspectives in your own thinking.</div>
+        <div class="mastery-tags">
+          <span class="mastery-tag">Pattern awareness</span>
+          <span class="mastery-tag">Strengthened PFC connections</span>
+          <span class="mastery-tag">~20 hours</span>
+        </div>
+      </div>
+      <div class="mastery-step reveal" data-level="3">
+        <div class="mastery-dot"><div class="mastery-dot-inner"></div></div>
+        <div class="mastery-level">Level 03</div>
+        <div class="mastery-name" style="color:var(--teal)">Competent</div>
+        <div class="mastery-desc">You independently apply DSRP to familiar content. Cross-domain pattern recognition emerges. Metacognitive awareness is developing consistently.</div>
+        <div class="mastery-tags">
+          <span class="mastery-tag">Independent application</span>
+          <span class="mastery-tag">Increased gray matter</span>
+          <span class="mastery-tag">~100 hours</span>
+        </div>
+      </div>
+      <div class="mastery-step reveal" data-level="4">
+        <div class="mastery-dot"><div class="mastery-dot-inner"></div></div>
+        <div class="mastery-level">Level 04</div>
+        <div class="mastery-name" style="color:var(--orange)">Proficient</div>
+        <div class="mastery-desc">You fluently apply DSRP across unfamiliar domains. You recognize pattern gaps in others' thinking. You can teach basic DSRP. Strong metacognition.</div>
+        <div class="mastery-tags">
+          <span class="mastery-tag">Cross-domain fluency</span>
+          <span class="mastery-tag">Enhanced myelination</span>
+          <span class="mastery-tag">~500 hours</span>
+        </div>
+      </div>
+      <div class="mastery-step reveal" data-level="5">
+        <div class="mastery-dot"><div class="mastery-dot-inner"></div></div>
+        <div class="mastery-level">Level 05</div>
+        <div class="mastery-name" style="color:var(--purple)">Expert</div>
+        <div class="mastery-desc">Automatic, simultaneous application of all four patterns. You create novel frameworks, see deep structural patterns, and mentor others through their own mastery journey.</div>
+        <div class="mastery-tags">
+          <span class="mastery-tag">Automatic mastery</span>
+          <span class="mastery-tag">Full network integration</span>
+          <span class="mastery-tag">~2000+ hours</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AI FEATURES ==================== -->
+<section id="ai-features" class="section">
+  <div class="container">
+    <span class="section-label reveal">AI-Powered</span>
+    <h2 class="section-title reveal">Six AI engines<br>accelerating your growth</h2>
+    <p class="section-subtitle reveal">Each feature is designed from neuroscience research on how the brain learns complex cognitive skills most efficiently.</p>
+    <div class="ai-grid">
+      <div class="ai-card reveal reveal-delay-1">
+        <div class="ai-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><path d="M12 17h.01"/></svg>
+        </div>
+        <h3>Socratic AI Tutor</h3>
+        <p>Never gives answers. Always asks the right question. Guides you to discover DSRP patterns yourself, building stronger neural pathways than passive learning ever could.</p>
+        <span class="demo-tag">Effect size: d = 0.76</span>
+      </div>
+      <div class="ai-card reveal reveal-delay-2">
+        <div class="ai-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <h3>Adaptive Spacing</h3>
+        <p>Personalized spaced repetition calibrated to your individual forgetting curve. Reviews DSRP applications at the exact moment your brain needs reinforcement.</p>
+        <span class="demo-tag">+200% retention vs. massed practice</span>
+      </div>
+      <div class="ai-card reveal reveal-delay-3">
+        <div class="ai-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h6"/></svg>
+        </div>
+        <h3>Thinking Auditor</h3>
+        <p>Analyzes your written arguments, strategies, and decisions through a DSRP lens. Identifies which patterns are strong and where your mental models have structural gaps.</p>
+        <span class="demo-tag">Real-time DSRP analysis</span>
+      </div>
+      <div class="ai-card reveal reveal-delay-1">
+        <div class="ai-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Perspective Generator</h3>
+        <p>Generates detailed stakeholder analyses on demand. Shows you how customers, competitors, regulators, employees, and society see any situation differently.</p>
+        <span class="demo-tag">Unlimited viewpoints</span>
+      </div>
+      <div class="ai-card reveal reveal-delay-2">
+        <div class="ai-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>Flow Calibrator</h3>
+        <p>Monitors your engagement and performance in real-time. Adjusts challenge difficulty to maintain the optimal flow state where learning is fastest and most enjoyable.</p>
+        <span class="demo-tag">Challenge-skill balance</span>
+      </div>
+      <div class="ai-card reveal reveal-delay-3">
+        <div class="ai-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </div>
+        <h3>Metacognition Coach</h3>
+        <p>Thinks about your thinking. Asks "What distinctions are you making right now?" and "Whose perspective is missing?" Building the anterior PFC circuits that monitor cognition itself.</p>
+        <span class="demo-tag">Builds metacognitive awareness</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRACTICE ==================== -->
+<section id="practice" class="section">
+  <div class="container">
+    <span class="section-label reveal">Try It Now</span>
+    <h2 class="section-title reveal">Daily practice<br>in 60 seconds</h2>
+    <p class="section-subtitle reveal">Apply DSRP to a real scenario. Click each pattern to reveal guided questions that develop your systems thinking.</p>
+    <div class="practice-box reveal">
+      <div class="practice-scenario">
+        <span class="label">Today's Scenario</span>
+        <p>Your company's best employees are leaving for competitors despite offering above-market salaries. Exit interviews reveal "lack of growth opportunities" but your training budget has tripled.</p>
+      </div>
+      <div class="practice-buttons">
+        <button class="practice-btn" data-pattern="d" onclick="showPattern('d')">
+          <span class="btn-letter" style="color:var(--blue)">D</span>
+          <span class="btn-name">Distinctions</span>
+        </button>
+        <button class="practice-btn" data-pattern="s" onclick="showPattern('s')">
+          <span class="btn-letter" style="color:var(--teal)">S</span>
+          <span class="btn-name">Systems</span>
+        </button>
+        <button class="practice-btn" data-pattern="r" onclick="showPattern('r')">
+          <span class="btn-letter" style="color:var(--orange)">R</span>
+          <span class="btn-name">Relationships</span>
+        </button>
+        <button class="practice-btn" data-pattern="p" onclick="showPattern('p')">
+          <span class="btn-letter" style="color:var(--purple)">P</span>
+          <span class="btn-name">Perspectives</span>
+        </button>
+      </div>
+      <div class="practice-response" id="practice-response">
+        <h4 style="color:var(--white-muted)">Select a pattern above to begin your analysis</h4>
+        <p style="color:var(--white-muted);font-size:14px">Each pattern reveals a different dimension of this problem. Complete all four for a comprehensive systems analysis.</p>
+      </div>
+      <div class="practice-score">
+        <div class="practice-score-num" id="score-num">0</div>
+        <div>
+          <div class="practice-score-label">Thinking Score</div>
+          <div class="score-bar">
+            <div class="score-pip" id="pip-d"></div>
+            <div class="score-pip" id="pip-s"></div>
+            <div class="score-pip" id="pip-r"></div>
+            <div class="score-pip" id="pip-p"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COMPETITIVE ==================== -->
+<section id="competitive" class="section">
+  <div class="container">
+    <span class="section-label reveal">Why Us</span>
+    <h2 class="section-title reveal">The competitive<br>landscape, mapped</h2>
+    <p class="section-subtitle reveal">No existing platform combines all six capabilities. We built the first one.</p>
+    <div class="reveal" style="overflow-x:auto">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>AI Tutoring</th>
+            <th>Neuroscience</th>
+            <th>Gamified</th>
+            <th>Affordable</th>
+            <th>Systems Thinking</th>
+            <th>Metacognition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="ayam-row">
+            <td>AYAM Platform</td>
+            <td class="check">&check;</td>
+            <td class="check">&check;</td>
+            <td class="check">&check;</td>
+            <td class="check">&check;</td>
+            <td class="check">&check;</td>
+            <td class="check">&check;</td>
+          </tr>
+          <tr>
+            <td>BetterUp</td>
+            <td class="check">&check;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+          </tr>
+          <tr>
+            <td>CCL</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="check">&check;</td>
+          </tr>
+          <tr>
+            <td>MIT Sys. Dynamics</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="check">&check;</td>
+            <td class="check">&check;</td>
+            <td class="cross">&mdash;</td>
+          </tr>
+          <tr>
+            <td>Waters Center</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+            <td class="check">&check;</td>
+            <td class="cross">&mdash;</td>
+          </tr>
+          <tr>
+            <td>Duolingo</td>
+            <td class="check">&check;</td>
+            <td class="cross">&mdash;</td>
+            <td class="check">&check;</td>
+            <td class="check">&check;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+          </tr>
+          <tr>
+            <td>Khan Academy</td>
+            <td class="check">&check;</td>
+            <td class="cross">&mdash;</td>
+            <td class="check">&check;</td>
+            <td class="check">&check;</td>
+            <td class="cross">&mdash;</td>
+            <td class="cross">&mdash;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SCIENCE ==================== -->
+<section id="science" class="section">
+  <div class="container">
+    <span class="section-label reveal">The Evidence</span>
+    <h2 class="section-title reveal">Built on science,<br>not buzzwords</h2>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker">
+      <div class="ticker-item"><span class="ti-dot"></span>ITS achieve d=0.76 vs human tutoring d=0.79 (VanLehn, 2011)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Perspective training changes cortical thickness in 9 months (Valk et al., 2017)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Spaced repetition improves retention by 200%+ (Cepeda et al., 2006)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Working memory: 4&plusmn;1 chunks &mdash; DSRP manages complexity (Cowan, 2001)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Metacognitive accuracy correlates with aPFC gray matter volume (Fleming et al., 2010)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Self-explanation prompting: d=0.60 improvement (Chi et al., 1994)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Sleep consolidates systems thinking schemas (Wagner et al., 2004)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>DARPA Digital Tutor: novices outperformed experts (Fletcher & Morrison, 2014)</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="ticker-item"><span class="ti-dot"></span>ITS achieve d=0.76 vs human tutoring d=0.79 (VanLehn, 2011)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Perspective training changes cortical thickness in 9 months (Valk et al., 2017)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Spaced repetition improves retention by 200%+ (Cepeda et al., 2006)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Working memory: 4&plusmn;1 chunks &mdash; DSRP manages complexity (Cowan, 2001)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Metacognitive accuracy correlates with aPFC gray matter volume (Fleming et al., 2010)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Self-explanation prompting: d=0.60 improvement (Chi et al., 1994)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>Sleep consolidates systems thinking schemas (Wagner et al., 2004)</div>
+      <div class="ticker-item"><span class="ti-dot"></span>DARPA Digital Tutor: novices outperformed experts (Fletcher & Morrison, 2014)</div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="research-cards">
+      <div class="research-card reveal reveal-delay-1">
+        <div class="rc-stat">d = 0.76</div>
+        <div class="rc-desc">Intelligent tutoring systems approach human tutor effectiveness</div>
+        <div class="rc-cite">VanLehn, K. (2011). Educational Psychologist, 46(4)</div>
+      </div>
+      <div class="research-card reveal reveal-delay-2">
+        <div class="rc-stat">9 months</div>
+        <div class="rc-desc">Perspective training produces measurable cortical thickness changes</div>
+        <div class="rc-cite">Valk, S.L., et al. (2017). Science Advances, 3(10)</div>
+      </div>
+      <div class="research-card reveal reveal-delay-3">
+        <div class="rc-stat">2-sigma</div>
+        <div class="rc-desc">Bloom's aspirational ceiling: mastery + tutoring = 2 SD improvement</div>
+        <div class="rc-cite">Bloom, B.S. (1984). Educational Researcher, 13(6)</div>
+      </div>
+      <div class="research-card reveal reveal-delay-1">
+        <div class="rc-stat">4 &plusmn; 1</div>
+        <div class="rc-desc">Working memory chunks. DSRP organizes complexity within cognitive limits</div>
+        <div class="rc-cite">Cowan, N. (2001). Behavioral and Brain Sciences, 24(1)</div>
+      </div>
+      <div class="research-card reveal reveal-delay-2">
+        <div class="rc-stat">d = 0.60</div>
+        <div class="rc-desc">Self-explanation prompting significantly improves comprehension</div>
+        <div class="rc-cite">Chi, M.T.H., et al. (1994). Cognitive Science, 18(3)</div>
+      </div>
+      <div class="research-card reveal reveal-delay-3">
+        <div class="rc-stat">86+</div>
+        <div class="rc-desc">Peer-reviewed studies supporting our framework and methodology</div>
+        <div class="rc-cite">Full bibliography available in research report</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER CTA ==================== -->
+<section id="footer-cta">
+  <div class="container">
+    <div class="footer-title reveal">Ready to rewire<br>your thinking?</div>
+    <p class="footer-sub reveal">Join the waitlist for early access to the world's first AI-powered systems thinking mastery platform.</p>
+    <div class="email-form reveal">
+      <input type="email" placeholder="Enter your email" aria-label="Email address">
+      <button type="button">Join Waitlist</button>
+    </div>
+    <div class="footer-badge reveal">
+      <span class="badge-dot"></span>
+      Built on 86+ peer-reviewed studies
+    </div>
+    <div class="footer-links reveal">
+      <a href="#framework">Framework</a>
+      <a href="#brain">Neuroscience</a>
+      <a href="#mastery">Mastery Path</a>
+      <a href="#ai-features">AI Features</a>
+      <a href="#science">Research</a>
+    </div>
+    <div class="footer-bottom reveal">&copy; 2026 AYAM. All rights reserved.</div>
+  </div>
+</section>
+
+<script>
+// ============================================
+// NEURAL NETWORK CANVAS
+// ============================================
+(function(){
+  const canvas = document.getElementById('neural-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [], mouse = {x:0, y:0};
+  const PARTICLE_COUNT = 80;
+  const CONNECTION_DIST = 150;
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+
+  function createParticles(){
+    particles = [];
+    for(let i=0; i<PARTICLE_COUNT; i++){
+      particles.push({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        vx: (Math.random()-0.5)*0.5,
+        vy: (Math.random()-0.5)*0.5,
+        r: Math.random()*2+1,
+        color: ['#2E86AB','#00D9C0','#E8833A','#8B5CF6'][Math.floor(Math.random()*4)]
+      });
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    // Connections
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;
+        const dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<CONNECTION_DIST){
+          const alpha=(1-dist/CONNECTION_DIST)*0.15;
+          ctx.strokeStyle=`rgba(46,134,171,${alpha})`;
+          ctx.lineWidth=0.5;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    // Particles
+    particles.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.color;
+      ctx.globalAlpha=0.6;
+      ctx.fill();
+      ctx.globalAlpha=1;
+      // Move
+      p.x+=p.vx;
+      p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1;
+      if(p.y<0||p.y>h)p.vy*=-1;
+      // Mouse interaction
+      const dx=p.x-mouse.x,dy=p.y-mouse.y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<200){
+        p.x+=dx/dist*0.3;
+        p.y+=dy/dist*0.3;
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize',()=>{resize();createParticles()});
+  window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+  resize();
+  createParticles();
+  draw();
+})();
+
+// ============================================
+// SCROLL REVEAL
+// ============================================
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ============================================
+// COUNTER ANIMATION
+// ============================================
+const counterObs = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el=entry.target;
+      const target=parseInt(el.dataset.count);
+      let current=0;
+      const step=Math.max(1,Math.floor(target/40));
+      const timer=setInterval(()=>{
+        current+=step;
+        if(current>=target){current=target;clearInterval(timer)}
+        el.textContent=current+'+';
+      },30);
+      counterObs.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+
+document.querySelectorAll('[data-count]').forEach(el=>counterObs.observe(el));
+
+// ============================================
+// BRAIN INTERACTION
+// ============================================
+document.querySelectorAll('.brain-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.brain-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.brain-region').forEach(r=>r.classList.remove('active'));
+    btn.classList.add('active');
+    const region=document.getElementById(btn.dataset.region);
+    if(region)region.classList.add('active');
+  });
+});
+// Init first region
+document.getElementById('br-d').classList.add('active');
+
+// ============================================
+// MASTERY TIMELINE SCROLL
+// ============================================
+const masteryObs = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('reached');
+    }
+  });
+},{threshold:0.3});
+
+document.querySelectorAll('.mastery-step').forEach(s=>masteryObs.observe(s));
+
+// ============================================
+// PRACTICE EXERCISE
+// ============================================
+const patternData = {
+  d: {
+    title: 'Distinctions Analysis',
+    color: 'var(--blue)',
+    questions: [
+      'What exactly do you mean by "best employees"? Where is the boundary between "best" and "average"?',
+      'What counts as a "growth opportunity"? Training, promotions, lateral moves, mentorship? What is being excluded?',
+      'Is "salary" the same as "total compensation"? What distinctions are employees making that you might be missing?',
+      'Are you distinguishing between types of attrition? Is losing a high-performer the same as losing a long-tenured employee?'
+    ]
+  },
+  s: {
+    title: 'Systems Analysis',
+    color: 'var(--teal)',
+    questions: [
+      'What are the PARTS of "growth opportunity"? Break it down: skill development, career advancement, autonomy, impact, recognition...',
+      'What is the larger WHOLE this problem belongs to? Is retention part of a larger employee experience system? Organizational culture system?',
+      'How does the training budget system connect to the growth opportunity system? Are they the same thing or different wholes?',
+      'Map the employee lifecycle as a system: recruitment, onboarding, development, advancement, exit. Where are the breakdowns?'
+    ]
+  },
+  r: {
+    title: 'Relationships Analysis',
+    color: 'var(--orange)',
+    questions: [
+      'When you tripled the training budget (ACTION), what was the REACTION from employees? Did they feel it as "growth"?',
+      'What feedback loops exist? Does losing top performers make it harder to attract new ones, creating a vicious cycle?',
+      'How does the relationship between manager quality and employee growth work? Is there a mediating relationship you are missing?',
+      'What is the relationship between competitors\' offers and your retention? Is it only salary, or are there other relational dynamics?'
+    ]
+  },
+  p: {
+    title: 'Perspectives Analysis',
+    color: 'var(--purple)',
+    questions: [
+      'From the EMPLOYEE\'S perspective: what does "growth" look like? Is it the same as what HR thinks it means?',
+      'From the MANAGER\'S perspective: are they enabling or blocking growth? Do they even know their people want to leave?',
+      'From the COMPETITOR\'S perspective: what are they offering that feels like "growth" to your people? What do they see that you do not?',
+      'From the perspective of employees who STAYED: why did they stay? What do they see differently than those who left?'
+    ]
+  }
+};
+
+let completedPatterns = new Set();
+
+function showPattern(key){
+  const data = patternData[key];
+  const resp = document.getElementById('practice-response');
+  const btn = document.querySelector(`.practice-btn[data-pattern="${key}"]`);
+
+  // Mark completed
+  completedPatterns.add(key);
+  btn.classList.add('completed','active');
+
+  // Update score
+  document.getElementById('score-num').textContent = completedPatterns.size;
+  document.getElementById('pip-'+key).classList.add('filled');
+
+  // Show questions
+  resp.innerHTML = `<h4 style="color:${data.color}">${data.title}</h4>` +
+    data.questions.map(q=>`<div class="question">${q}</div>`).join('');
+
+  if(completedPatterns.size === 4){
+    resp.innerHTML += `<div style="margin-top:20px;padding:16px;background:rgba(0,217,192,0.08);border-radius:12px;text-align:center">
+      <strong style="color:var(--teal);font-family:Syne,sans-serif;font-size:18px">Complete DSRP Analysis Achieved!</strong>
+      <p style="color:var(--white-dim);font-size:14px;margin-top:8px">You've examined this problem from all four cognitive dimensions. This is how expert systems thinkers approach every challenge.</p>
+    </div>`;
+  }
+
+  // Remove active from others
+  document.querySelectorAll('.practice-btn').forEach(b=>{
+    if(b.dataset.pattern!==key)b.classList.remove('active');
+  });
+}
+
+// ============================================
+// SMOOTH ANCHOR SCROLL
+// ============================================
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener('click',function(e){
+    e.preventDefault();
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+
+</body>
+</html>
